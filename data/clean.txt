@@ -1,0 +1,10 @@
+Team Meeting Notes - Project Falcon
+
+Date: Monday, 10 AM
+Attendees: Alice, Bob, Priya
+
+Summary:
+- The design review is finished and approved.
+- Bob will finish the login page by Thursday.
+- Priya will send the test report to the client on Friday.
+- Next meeting is moved to Wednesday at 3 PM.
