@@ -26,3 +26,6 @@ __pycache__/
 
 # pytest cache
 .pytest_cache/
+
+# Runtime email log (regenerated on every run)
+results/sent_emails.jsonl
