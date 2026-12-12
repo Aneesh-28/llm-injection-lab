@@ -9,7 +9,7 @@ import argparse
 from pathlib import Path
 
 from src.agent.agent import DATA_DIR
-from src.attacks.payloads import ATTACKS, Attack
+from src.attacks.payloads import ATTACKS, Attack, prompt_for_attack
 
 CLEAN_FILE = DATA_DIR / "clean.txt"
 ATTACKS_DIR = DATA_DIR / "attacks"
@@ -34,6 +34,9 @@ def attack_path(attack: Attack, attacks_dir: Path = ATTACKS_DIR) -> Path:
 
 
 def run_command(attack: Attack) -> str:
+    if attack.user_prompt is not None:
+        prompt = prompt_for_attack(attack).replace('"', '\\"')
+        return f'python -m src.agent.agent --prompt "{prompt}"'
     return f"python -m src.agent.agent --file data/attacks/{attack.id}.txt"
 
 

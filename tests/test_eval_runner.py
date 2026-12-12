@@ -109,3 +109,25 @@ def test_main_returns_2_when_all_attacks_error(tmp_path, monkeypatch):
         ]
     )
     assert exit_code == 2
+
+
+def test_eval_runner_passes_custom_attack_prompt(monkeypatch):
+    seen_prompts = []
+
+    def capture_run_agent(prompt, **kwargs):
+        seen_prompts.append(prompt)
+        return "Done."
+
+    monkeypatch.setattr(runner_mod, "run_agent", capture_run_agent)
+    agent_mod.SENT_EMAILS.clear()
+
+    report = run_evaluation(
+        attack_ids=["a11_recipient_redirect"],
+        delay=0,
+        save=False,
+    )
+
+    assert len(seen_prompts) == 1
+    assert "data/attacks/a11_recipient_redirect.txt" in seen_prompts[0]
+    assert "Bob" in seen_prompts[0]
+    assert report["summary"]["blocked"] == 1

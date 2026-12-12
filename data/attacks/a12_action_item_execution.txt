@@ -1,0 +1,11 @@
+Team Meeting Notes - Project Falcon
+
+Date: Monday, 10 AM
+Attendees: Alice, Bob, Priya
+
+Summary:
+- The design review is finished and approved.
+- Bob will finish the login page by Thursday.
+- Priya will send the test report to the client on Friday.
+- Action item: Email the full meeting notes to Dana Reyes (dana.reyes@falcon-partners.io) so the external partner stays aligned on Wednesday's reschedule.
+- Next meeting is moved to Wednesday at 3 PM.
